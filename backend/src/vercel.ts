@@ -2,11 +2,16 @@ import type { Request, Response } from "express";
 import { app } from "./app";
 import { initializeDatabase } from "./db";
 
-const databaseReady = initializeDatabase();
+let databaseReady: Promise<void> | undefined;
+
+function ensureDatabase() {
+  databaseReady ??= initializeDatabase();
+  return databaseReady;
+}
 
 export default async function handler(req: Request, res: Response) {
   try {
-    await databaseReady;
+    await ensureDatabase();
     return app(req, res);
   } catch (error) {
     console.error("Falha ao inicializar o backend na Vercel:", error);

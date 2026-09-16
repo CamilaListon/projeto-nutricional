@@ -11,10 +11,14 @@ export const pool = new Pool({
   connectionString:
     databaseUrl ?? "postgresql://invalid:invalid@localhost:1/invalid",
   ssl:
-    process.env.DATABASE_SSL === "true"
-      ? { rejectUnauthorized: false }
-      : undefined,
+    process.env.DATABASE_SSL === "false"
+      ? undefined
+      : { rejectUnauthorized: false },
   max: Number(process.env.DATABASE_POOL_MAX ?? 5),
+  connectionTimeoutMillis: Number(
+    process.env.DATABASE_CONNECTION_TIMEOUT ?? 15000,
+  ),
+  idleTimeoutMillis: 10000,
 });
 
 export function normalizeFoodName(value: string) {
