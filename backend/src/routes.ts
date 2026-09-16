@@ -8,7 +8,14 @@ import { requireAuth } from "./authMiddleware";
 
 export const apiRouter = Router();
 
-apiRouter.get("/health", (_req, res) => res.json({ ok: true }));
+apiRouter.get("/health", async (_req, res, next) => {
+  try {
+    await pool.query("SELECT 1");
+    res.json({ ok: true, database: "connected" });
+  } catch (error) {
+    next(error);
+  }
+});
 
 apiRouter.post("/auth/register", async (req, res, next) => {
   try {

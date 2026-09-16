@@ -11,7 +11,10 @@ export default async function handler(req: Request, res: Response) {
   } catch (error) {
     console.error("Falha ao inicializar o backend na Vercel:", error);
     return res.status(500).json({
-      message: "Não foi possível conectar ao banco de dados.",
+      message:
+        error instanceof Error
+          ? error.message
+          : "Não foi possível conectar ao banco de dados.",
     });
   }
 }
