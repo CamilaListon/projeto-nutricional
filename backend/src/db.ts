@@ -13,7 +13,14 @@ if (!databaseUrl) {
   );
 }
 
-export const pool = new Pool({ connectionString: databaseUrl });
+export const pool = new Pool({
+  connectionString: databaseUrl,
+  ssl:
+    process.env.DATABASE_SSL === "true"
+      ? { rejectUnauthorized: false }
+      : undefined,
+  max: Number(process.env.DATABASE_POOL_MAX ?? 5),
+});
 
 export function normalizeFoodName(value: string) {
   return value

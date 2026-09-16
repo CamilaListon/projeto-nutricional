@@ -20,7 +20,7 @@ export type Recipe = {
   ingredients: Ingredient[];
 };
 
-const base = "http://localhost:3333/api";
+const base = `${import.meta.env.VITE_API_URL ?? "/api"}`.replace(/\/$/, "");
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const token = localStorage.getItem("nutrireceita_token");
   const headers = new Headers(options?.headers);
