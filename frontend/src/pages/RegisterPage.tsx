@@ -19,21 +19,32 @@ export function RegisterPage(props: Props) {
 
   async function handleRegister(event: FormEvent) {
     event.preventDefault();
+    console.info("[Register] Envio do formulário iniciado", {
+      nameLength: name.trim().length,
+      email: email.trim(),
+      passwordLength: password.length,
+      confirmationMatches: password === passwordConfirmation,
+    });
     setLoading(true);
     setError("");
 
     if (password !== passwordConfirmation) {
+      console.warn("[Register] Validação interrompida: senhas diferentes");
       setError("As senhas não coincidem.");
       setLoading(false);
       return;
     }
 
     try {
+      console.info("[Register] Enviando cadastro para a API");
       await api.register({ name, email, password });
+      console.info("[Register] Cadastro concluído com sucesso");
       onRegistered(email);
     } catch (registerError) {
+      console.error("[Register] Falha ao criar conta", registerError);
       setError((registerError as Error).message);
     } finally {
+      console.info("[Register] Finalizando estado de carregamento");
       setLoading(false);
     }
   }

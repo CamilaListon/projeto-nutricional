@@ -34,8 +34,20 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     ...options,
     headers,
   });
+  console.info("[API] Resposta recebida", {
+    method: options?.method ?? "GET",
+    path,
+    status: response.status,
+    contentType: response.headers.get("content-type"),
+  });
   if (!response.ok) {
     const responseText = await response.text();
+    console.error("[API] Requisição falhou", {
+      method: options?.method ?? "GET",
+      path,
+      status: response.status,
+      response: responseText,
+    });
     let message = "Não foi possível concluir a operação.";
 
     try {
