@@ -9,9 +9,3 @@ export const config = {
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET ?? "nutrireceita-development-secret",
 };
-
-if (!config.databaseUrl) {
-  throw new Error(
-    "DATABASE_URL não foi configurada. Crie backend/.env usando backend/.env.example.",
-  );
-}

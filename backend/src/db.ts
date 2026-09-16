@@ -7,14 +7,9 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const databaseUrl = process.env.DATABASE_URL;
 
-if (!databaseUrl) {
-  throw new Error(
-    "DATABASE_URL não foi configurada. Crie backend/.env usando backend/.env.example e informe a senha do PostgreSQL.",
-  );
-}
-
 export const pool = new Pool({
-  connectionString: databaseUrl,
+  connectionString:
+    databaseUrl ?? "postgresql://invalid:invalid@localhost:1/invalid",
   ssl:
     process.env.DATABASE_SSL === "true"
       ? { rejectUnauthorized: false }
@@ -33,6 +28,10 @@ export function normalizeFoodName(value: string) {
 }
 
 export async function initializeDatabase() {
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL não foi configurada no ambiente do backend.");
+  }
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
