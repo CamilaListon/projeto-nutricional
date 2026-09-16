@@ -34,11 +34,19 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     ...options,
     headers,
   });
-  if (!response.ok)
-    throw new Error(
-      (await response.json()).message ??
-        "Não foi possível concluir a operação.",
-    );
+  if (!response.ok) {
+    const responseText = await response.text();
+    let message = "Não foi possível concluir a operação.";
+
+    try {
+      const payload = JSON.parse(responseText) as { message?: string };
+      message = payload.message || message;
+    } catch {
+      if (responseText.trim()) message = responseText.trim();
+    }
+
+    throw new Error(message);
+  }
   return response.status === 204 ? (undefined as T) : response.json();
 }
 

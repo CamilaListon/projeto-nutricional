@@ -5,6 +5,13 @@ import { initializeDatabase } from "./db";
 const databaseReady = initializeDatabase();
 
 export default async function handler(req: Request, res: Response) {
-  await databaseReady;
-  return app(req, res);
+  try {
+    await databaseReady;
+    return app(req, res);
+  } catch (error) {
+    console.error("Falha ao inicializar o backend na Vercel:", error);
+    return res.status(500).json({
+      message: "Não foi possível conectar ao banco de dados.",
+    });
+  }
 }
