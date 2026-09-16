@@ -10,9 +10,9 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/vercel.ts",
+      "entrypoint": "dist/vercel.js",
       "installCommand": "npm install",
-      "buildCommand": "npm run build"
+      "buildCommand": "npm run vercel-build"
     }
   },
   "rewrites": [

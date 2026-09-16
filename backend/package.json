@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
+    "vercel-build": "esbuild src/vercel.ts --bundle --platform=node --target=node20 --packages=bundle --outfile=dist/vercel.js",
     "start": "node dist/server.js"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^22.10.5",
     "@types/pg": "^8.11.10",
+    "esbuild": "^0.25.9",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
