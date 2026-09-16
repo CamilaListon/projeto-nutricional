@@ -3,12 +3,16 @@
   "services": {
     "frontend": {
       "root": "frontend",
-      "framework": "vite"
+      "framework": "vite",
+      "installCommand": "npm install",
+      "buildCommand": "npm run build"
     },
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/vercel.ts"
+      "entrypoint": "src/vercel.ts",
+      "installCommand": "npm install",
+      "buildCommand": "npm run build"
     }
   },
   "rewrites": [
