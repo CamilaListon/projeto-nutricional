@@ -2,9 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "frontend",
+      "root": "frontend/",
       "framework": "vite",
-      "installCommand": "npm install",
+      "installCommand": "npm ci",
       "buildCommand": "npm run build",
       "rewrites": [
         {
@@ -14,10 +14,10 @@
       ]
     },
     "backend": {
-      "root": "backend",
+      "root": "backend/",
       "framework": "express",
       "entrypoint": "src/vercel.ts",
-      "installCommand": "npm install",
+      "installCommand": "npm ci",
       "buildCommand": "npm run vercel-build"
     }
   },
